@@ -1,4 +1,4 @@
-# All unpinned blobs below are extracted from redwood OS2.0.17.0.UMSMIXM
+# All unpinned blobs below are extracted from taoyao V816.0.33.0.ULIMIXM
 # dada: dada OS2.0.217.0.WOCMIXM
 # sunstone: sunstone OS2.0.4.0.UMQMIXM
 
