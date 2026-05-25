@@ -221,6 +221,8 @@ vendor.gralloc.disable_ubwc=0
 # Media
 debug.stagefright.c2inputsurface=-1
 media.stagefright.thumbnail.prefer_hw_codecs=true
+ro.media.recorder-max-base-layer-fps=60
+ro.vendor.media.recorder-max-base-layer-fps=60
 ro.config.vc_call_vol_steps=11
 
 # NFC
