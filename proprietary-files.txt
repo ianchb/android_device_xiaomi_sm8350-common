@@ -1,4 +1,4 @@
-# All unpinned blobs below are extracted from taoyao V816.0.33.0.ULIMIXM
+# All unpinned blobs below are extracted from taoyao V816.0.34.0.ULIMIXM
 # marvel: marvel_g A171WEH.20
 # sunstone: sunstone OS2.0.4.0.UMQMIXM
 
