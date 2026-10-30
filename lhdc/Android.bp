@@ -1,0 +1,107 @@
+cc_prebuilt_library_shared {
+    name: "liblhdc",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["arm64/liblhdc.so"],
+            shared_libs: [
+                "liblog",
+                "libc",
+                "libm",
+                "libstdc++",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    min_sdk_version: "36",
+    apex_available: [
+        "//apex_available:platform",
+        "com.android.bt",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "liblhdcBT_enc",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["arm64/liblhdcBT_enc.so"],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "liblhdc",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    min_sdk_version: "36",
+    apex_available: [
+        "//apex_available:platform",
+        "com.android.bt",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "liblhdcv5",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["arm64/liblhdcv5.so"],
+            shared_libs: [
+                "liblog",
+                "libc",
+                "libm",
+                "libstdc++",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    min_sdk_version: "36",
+    apex_available: [
+        "//apex_available:platform",
+        "com.android.bt",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "liblhdcv5BT_enc",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["arm64/liblhdcv5BT_enc.so"],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "liblhdcv5",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    min_sdk_version: "36",
+    apex_available: [
+        "//apex_available:platform",
+        "com.android.bt",
+    ],
+}
