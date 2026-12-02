@@ -296,7 +296,7 @@ vendor/lib64/libllvm-glnext.so
 
 # Graphics - Adreno Vulkan v863.1
 vendor/lib64/adrenoutils_extra.so;DISABLE_CHECKELF|4dac7131b94f7e926b242bc69b30917b56f5ea73
-vendor/lib64/hw/vulkan.adreno.so|790f2780995c95b771f30988e7d46da7d7ecc539
+vendor/lib64/hw/vulkan.adreno.so|1a9ae857753fbc80cf77f11ee508d43468b53161
 vendor/lib64/notadreno_utils.so|868b61713ac34e3a8579601cb0e4c2aff9b491b9
 vendor/lib64/notdmabufheap.so|736c0a3e781c81c24cdaa6a679819b549e4d276f
 vendor/lib64/notgsl.so|70f66a7fab47e43d15cfe5436f18ea6a5096935b
