@@ -259,6 +259,12 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
 
 # Init scripts
+# Renoir GKI starts the QRTR name service in the kernel.
+ifeq ($(and $(filter renoir %_renoir,$(TARGET_PRODUCT)),$(if $(filter true,$(RENOIR_LEGACY_KERNEL)),,gki)),)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/vendor.qrtr-ns.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.qrtr-ns.rc
+endif
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init.batterysecret.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.batterysecret.rc \
     $(LOCAL_PATH)/rootdir/etc/init.mi_thermald.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mi_thermald.rc \
