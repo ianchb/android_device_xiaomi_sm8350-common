@@ -7,11 +7,16 @@
 #include "CameraProviderExtension.h"
 
 #include <fstream>
+#include <unistd.h>
 
-#define TORCH_BRIGHTNESS "brightness"
-#define TORCH_MAX_BRIGHTNESS "max_brightness"
-#define TOGGLE_SWITCH "/sys/devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-02/c440000.qcom,spmi:qcom,pm8350c@2:qcom,flash_led@ee00/leds/led:switch_0/brightness"
-static std::string kTorchLedPath = "/sys/devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-02/c440000.qcom,spmi:qcom,pm8350c@2:qcom,flash_led@ee00/leds/led:torch_0";
+static std::string getFlashLedDirectory() {
+    const std::string bus = "/sys/devices/platform/soc/c440000.qcom,spmi/spmi-0/";
+    const std::string leds = "/c440000.qcom,spmi:qcom,pm8350c@2:qcom,flash_led@ee00/leds/";
+    const auto directory = bus + "0-02" + leds;
+    if (access((directory + "led:torch_0/brightness").c_str(), F_OK) == 0)
+        return directory;
+    return bus + "spmi0-02" + leds;
+}
 
 /**
  * Write value to path and close file.
@@ -47,25 +52,20 @@ int32_t getTorchDefaultStrengthLevelExt() {
 }
 
 int32_t getTorchMaxStrengthLevelExt() {
-    // In our device, both LEDs has same maximum value
-    // so get from one.
-    auto node = kTorchLedPath + "/" + TORCH_MAX_BRIGHTNESS;
     return 500;
 }
 
 int32_t getTorchStrengthLevelExt() {
-    // We write same value in the both LEDs,
-    // so get from one.
-    auto node = kTorchLedPath + "/" + TORCH_BRIGHTNESS;
-    return get(node, 0);
+    return get(getFlashLedDirectory() + "led:torch_0/brightness", 0);
 }
 
 void setTorchStrengthLevelExt(int32_t torchStrength, bool enabled) {
-    set(TOGGLE_SWITCH, 0);
-    auto node = kTorchLedPath + "/" + TORCH_BRIGHTNESS;
-    set(node, torchStrength);
+    const auto directory = getFlashLedDirectory();
+    const auto toggle = directory + "led:switch_0/brightness";
+    set(toggle, 0);
+    set(directory + "led:torch_0/brightness", torchStrength);
     if (enabled)
-        set(TOGGLE_SWITCH, 255);
+        set(toggle, 255);
 }
 
 void setTorchModeExt(bool enabled) {
