@@ -46,3 +46,10 @@ genfscon sysfs /devices/platform/soc/soc:qcom,ipa_fws/subsys3/wakeup u:object_r:
 genfscon sysfs /devices/platform/soc/soc:qcom,kgsl-hyp/subsys4/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,trustedvm@d0800000/subsys1/wakeup u:object_r:sysfs_wakeup:s0
 genfscon proc /sys/walt u:object_r:proc_walt:s0
+genfscon proc /sys/walt/sched_coloc_busy_hyst_cpu_busy_pct u:object_r:proc_walt_perf:s0
+genfscon proc /sys/walt/sched_coloc_busy_hyst_cpu_ns u:object_r:proc_walt_perf:s0
+genfscon proc /sys/walt/sched_conservative_pl u:object_r:proc_walt_perf:s0
+genfscon proc /sys/walt/sched_task_unfilter_period u:object_r:proc_walt_perf:s0
+genfscon proc /sys/walt/sched_boost u:object_r:proc_walt_perf:s0
+genfscon proc /sys/walt/sched_downmigrate u:object_r:proc_walt_perf:s0
+genfscon proc /sys/walt/sched_upmigrate u:object_r:proc_walt_perf:s0
