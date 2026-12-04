@@ -149,6 +149,9 @@ PRODUCT_PACKAGES += \
 # DebugFS
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
+# DerpSummarizer
+TARGET_SUPPORTS_NOTIFICATION_SUMMARIES := true
+
 # DeviceAsWebcam
 PRODUCT_PACKAGES += \
     DeviceAsWebcam
